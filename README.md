@@ -4,7 +4,7 @@ CampusFind is a web application for a college Lost & Found. Students and staff c
 
 It is built with Python, Flask and SQLite, and uses plain HTML and CSS for the pages.
 
-**Live demo:** _coming soon_
+**Live demo:** https://campusfind2026.pythonanywhere.com
 
 ---
 
