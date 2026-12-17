@@ -1,0 +1,44 @@
+{% include "page_top.html" %}
+
+<!-- home_menu.html: the home page. It replaces show_menu() in main.py. -->
+<h2>Main Menu</h2>
+<p class="count-badge">Reports saved right now: <b>{{ total }}</b></p>
+
+<!-- Each menu option is a card. The whole card is one link. -->
+<div class="menu-grid">
+    <a class="menu-card" href="/lost">
+        <span class="card-number">1</span><span class="card-title">Report a Lost Item</span>
+        <span class="card-text">Lost something on campus? Add a report.</span>
+    </a>
+    <a class="menu-card" href="/found">
+        <span class="card-number">2</span><span class="card-title">Report a Found Item</span>
+        <span class="card-text">Found something? Tell the owner where it is kept.</span>
+    </a>
+    <a class="menu-card" href="/reports">
+        <span class="card-number">3</span><span class="card-title">View All Reports</span>
+        <span class="card-text">See every Lost and Found report.</span>
+    </a>
+    <a class="menu-card" href="/search">
+        <span class="card-number">4</span><span class="card-title">Search Reports</span>
+        <span class="card-text">Search active reports by keywords.</span>
+    </a>
+    <a class="menu-card" href="/status">
+        <span class="card-number">5</span><span class="card-title">Update Report Status</span>
+        <span class="card-text">Mark an item as claimed, returned or resolved.</span>
+    </a>
+    <a class="menu-card" href="/edit">
+        <span class="card-number">6</span><span class="card-title">Edit a Report</span>
+        <span class="card-text">Change the details of a report.</span>
+    </a>
+    <a class="menu-card" href="/delete">
+        <span class="card-number">7</span><span class="card-title">Delete a Report</span>
+        <span class="card-text">Remove a report after confirming.</span>
+    </a>
+    <a class="menu-card" href="/similar">
+        <span class="card-number">8</span><span class="card-title">Similar Found Items</span>
+        <span class="card-text">Lost something? See Found items that may be yours.</span>
+    </a>
+</div>
+
+
+{% include "page_bottom.html" %}

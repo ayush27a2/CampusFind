@@ -1,0 +1,38 @@
+{% include "page_top.html" %}
+
+<!-- lost_item_form.html: menu option 1. -->
+<h2>Report a Lost Item</h2>
+
+<!-- If the Python function sent a message, I show it here. -->
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- NEW: after saving, I show the new Report ID in a big box and ask the user to note it. -->
+{% if saved_id != "" %}
+<div class="id-box">
+    <p class="id-box-title">Lost report saved successfully!</p>
+    <p class="id-number">Your Report ID: {{ saved_id }}</p>
+    <p>Please <b>note down or remember this ID</b>. You will need it to see
+    <b>Similar Found Items</b>, and to update the status, edit or delete this report.</p>
+    <a class="button-link" href="/similar?report_id={{ saved_id }}">Show similar Found items now</a>
+</div>
+{% endif %}
+
+<!-- method="POST" sends the form to /lost. The name="..." of each box is what Python reads. -->
+<!-- HTML checks (a quick warning in the browser; Python checks everything again):
+     maxlength = the most characters allowed in the box
+     pattern   = the exact shape the text must have
+     inputmode = "numeric" shows the number keypad on phones
+     title     = the help message the browser shows when the text is wrong -->
+<form method="POST" action="/lost">
+    <label>Item name <input type="text" name="name" maxlength="60" required></label>
+    <label>Category <input type="text" name="category" maxlength="40" required></label>
+    <label>Description <input type="text" name="description" maxlength="300" required></label>
+    <label>Last-seen location <input type="text" name="location" maxlength="100" required></label>
+    <label>Contact person's name <input type="text" name="contact_name" pattern="[A-Za-z .]+" maxlength="60" title="Letters, spaces and dots only" required></label>
+    <label>Contact number (10 digits) <input type="text" name="contact_number" pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="10 digits, starting with 6, 7, 8 or 9" required></label>
+    <button type="submit">Save Lost Report</button>
+</form>
+
+{% include "page_bottom.html" %}

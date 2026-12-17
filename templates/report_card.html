@@ -1,0 +1,31 @@
+<!-- report_card.html: shows ONE report. It does the same job as show_report() in main.py. -->
+<!-- It uses a variable called "report" from the page that includes it. -->
+<table class="report-card">
+    <tr><th>Report ID</th><td>{{ report["id"] }}</td></tr>
+    <tr><th>Report Type</th><td>{{ report["type"] }}</td></tr>
+    <tr><th>Item Name</th><td>{{ report["name"] }}</td></tr>
+    <tr><th>Category</th><td>{{ report["category"] }}</td></tr>
+    <tr><th>Description</th><td>{{ report["description"] }}</td></tr>
+
+    <!-- Found reports show two location lines, Lost reports show one. -->
+    {% if report["type"] == "Lost" %}
+    <tr><th>Last Seen At</th><td>{{ report["location"] }}</td></tr>
+    {% else %}
+    <tr><th>Found At</th><td>{{ report["location"] }}</td></tr>
+    <tr><th>Kept At</th><td>{{ report["collection_location"] }}</td></tr>
+    {% endif %}
+
+    <tr><th>Contact Name</th><td>{{ report["contact_name"] }}</td></tr>
+    <tr><th>Contact No.</th><td>{{ report["contact_number"] }}</td></tr>
+    <tr><th>Status</th><td>{{ report["status"] }}</td></tr>
+</table>
+
+<!-- NEW: the "Show similar Found items" button.
+     It appears only when the page sent show_similar_button=True (View All and Search),
+     and only for Lost reports that are still Open. On other pages show_similar_button
+     was never sent, so Jinja treats it as False and hides the button. -->
+{% if show_similar_button and report["type"] == "Lost" and report["status"] == "Open" %}
+<p class="card-action">
+    <a class="button-link" href="/similar?report_id={{ report['id'] }}">Show similar Found items</a>
+</p>
+{% endif %}

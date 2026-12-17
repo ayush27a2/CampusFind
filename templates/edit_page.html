@@ -1,0 +1,48 @@
+{% include "page_top.html" %}
+
+<!-- edit_page.html: menu option 6. Step 1 finds the report, step 2 saves the changes. -->
+<h2>Edit a Report</h2>
+
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- Step 1: ask for the Report ID. -->
+<form method="GET" action="/edit" class="find-form">
+    <label>Enter Report ID <input type="text" name="report_id" inputmode="numeric" maxlength="10" required></label>
+    <button type="submit">Find Report</button>
+</form>
+
+{% if report %}
+    <p>Current details:</p>
+    {% include "report_card.html" %}
+{% endif %}
+
+{% if show_form %}
+<!-- Step 2: each box is EMPTY. The old value is shown in grey (placeholder).
+     If a box is left empty, the old value is kept. Same as pressing Enter in main.py. -->
+<p class="note">Leave a box empty to keep the old value.</p>
+<!-- The same HTML checks as the report forms. A "pattern" is only checked when the box
+     is NOT empty, so an empty box still means "keep the old value". -->
+<form method="POST" action="/edit">
+    <input type="hidden" name="report_id" value="{{ report['id'] }}">
+
+    <label>Item name <input type="text" name="name" maxlength="60" placeholder="{{ report['name'] }}"></label>
+    <label>Category <input type="text" name="category" maxlength="40" placeholder="{{ report['category'] }}"></label>
+    <label>Description <input type="text" name="description" maxlength="300" placeholder="{{ report['description'] }}"></label>
+
+    {% if report["type"] == "Lost" %}
+    <label>Last-seen location <input type="text" name="location" maxlength="100" placeholder="{{ report['location'] }}"></label>
+    {% else %}
+    <label>Found location <input type="text" name="location" maxlength="100" placeholder="{{ report['location'] }}"></label>
+    <label>Collection location <input type="text" name="collection_location" maxlength="100" placeholder="{{ report['collection_location'] }}"></label>
+    {% endif %}
+
+    <label>Contact name <input type="text" name="contact_name" pattern="[A-Za-z .]+" maxlength="60" title="Letters, spaces and dots only" placeholder="{{ report['contact_name'] }}"></label>
+    <label>Contact number (10 digits) <input type="text" name="contact_number" pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="10 digits, starting with 6, 7, 8 or 9" placeholder="{{ report['contact_number'] }}"></label>
+
+    <button type="submit">Save Changes</button>
+</form>
+{% endif %}
+
+{% include "page_bottom.html" %}

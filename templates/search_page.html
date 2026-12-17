@@ -1,0 +1,40 @@
+{% include "page_top.html" %}
+
+<!-- search_page.html: menu option 4. -->
+<h2>Search Reports</h2>
+
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- method="GET" puts the search words in the address, like /search?keywords=bottle&type_choice=2 -->
+<form method="GET" action="/search">
+    <label>Item name or search keywords
+        <input type="text" name="keywords" value="{{ keyword_text }}" maxlength="100" required>
+    </label>
+
+    <p>Select report type:</p>
+    <!-- Radio buttons: the user can pick only one. The value is the same "1", "2", "3" as main.py. -->
+    <label class="choice"><input type="radio" name="type_choice" value="1" {% if type_choice == "1" %}checked{% endif %}> 1. Lost</label>
+    <label class="choice"><input type="radio" name="type_choice" value="2" {% if type_choice == "2" %}checked{% endif %}> 2. Found</label>
+    <label class="choice"><input type="radio" name="type_choice" value="3" {% if type_choice == "3" %}checked{% endif %}> 3. All</label>
+
+    <button type="submit">Search</button>
+</form>
+
+{% if searched %}
+    <h3>Search Results</h3>
+    {% if match_count == 0 %}
+        <p>No matching active reports were found.</p>
+        <p class="note">Tip: if you found an item, you can submit a Found report
+        (<a href="/found">Report Found</a>) so the owner can find it later.</p>
+    {% else %}
+        {% for report in matches %}
+            {% include "report_card.html" %}
+        {% endfor %}
+        <p>Number of matching reports: <b>{{ match_count }}</b></p>
+        <p class="note">Please contact the person in the report if you think it is your item.</p>
+    {% endif %}
+{% endif %}
+
+{% include "page_bottom.html" %}

@@ -1,0 +1,39 @@
+{% include "page_top.html" %}
+
+<!-- status_page.html: menu option 5. Step 1 finds the report, step 2 saves the new status. -->
+<h2>Update Report Status</h2>
+
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- Step 1: ask for the Report ID. -->
+<form method="GET" action="/status" class="find-form">
+    <label>Enter Report ID <input type="text" name="report_id" inputmode="numeric" maxlength="10" required></label>
+    <button type="submit">Find Report</button>
+</form>
+
+{% if report %}
+    {% include "report_card.html" %}
+{% endif %}
+
+{% if show_choices %}
+<!-- Step 2: show ONLY the statuses allowed for this report type. -->
+<form method="POST" action="/status">
+    <!-- A hidden box: the user cannot see it, but it sends the Report ID again. -->
+    <input type="hidden" name="report_id" value="{{ report['id'] }}">
+
+    <p>Choose the new status:</p>
+    <!-- loop.index counts 1, 2, 3 ... like the "number" counter in main.py. -->
+    {% for status in allowed_statuses %}
+    <label class="choice">
+        <input type="radio" name="status_choice" value="{{ loop.index }}" required>
+        {{ loop.index }}. {{ status }}
+    </label>
+    {% endfor %}
+
+    <button type="submit">Save Status</button>
+</form>
+{% endif %}
+
+{% include "page_bottom.html" %}

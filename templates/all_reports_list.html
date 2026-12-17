@@ -1,0 +1,16 @@
+{% include "page_top.html" %}
+
+<!-- all_reports_list.html: menu option 3. -->
+<h2>All Reports</h2>
+
+{% if total == 0 %}
+<p>There are no reports yet.</p>
+{% else %}
+    <!-- Same as "for report in reports: show_report(report)" in main.py. -->
+    {% for report in reports %}
+        {% include "report_card.html" %}
+    {% endfor %}
+<p>Total reports: <b>{{ total }}</b></p>
+{% endif %}
+
+{% include "page_bottom.html" %}

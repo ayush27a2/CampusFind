@@ -1,0 +1,48 @@
+{% include "page_top.html" %}
+
+<!-- similar_items.html: NEW page. It shows Found reports that may be the same item
+     as one Lost report. It only suggests: nothing is changed or linked. -->
+<h2>Similar Found Items</h2>
+
+<p class="note">Enter the ID of your <b>Lost</b> report. CampusFind compares its name, category and
+description with every active Found report, and shows the ones that share at least one
+useful word. Similar words (like backpack and bag), plurals and small spelling mistakes
+are also matched. This is only a suggestion. Please check the details and contact the finder.</p>
+
+<!-- NEW: a reminder about where the Report ID comes from, and what to do if it is forgotten. -->
+<p class="tip-box"><b>Where is my Report ID?</b> It was shown when you saved your Lost report.
+Forgot it? Find your report in <a href="/reports">View All</a> or <a href="/search">Search</a>
+and click <b>Show similar Found items</b> on it.</p>
+
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<form method="GET" action="/similar" class="find-form">
+    <label>Enter your Lost Report ID <input type="text" name="report_id" inputmode="numeric" maxlength="10" required></label>
+    <button type="submit">Show Similar Items</button>
+</form>
+
+{% if report %}
+    <h3>Your Lost report</h3>
+    {% include "report_card.html" %}
+{% endif %}
+
+{% if searched %}
+    <h3>Possible matches</h3>
+    {% if similar_count == 0 %}
+        <p>No similar Found items yet.</p>
+        <p class="note">Check again later. When someone reports a Found item that shares a
+        word with yours, it will appear here.</p>
+    {% else %}
+        <!-- Each Found report shows which words matched, then its details. -->
+        {% for report in similar %}
+            <p class="match-badge">Matched words ({{ report["match_count"] }}): {{ report["matched_text"] }}</p>
+            {% include "report_card.html" %}
+        {% endfor %}
+        <p>Number of similar Found items: <b>{{ similar_count }}</b></p>
+        <p class="note">Please contact the finder in the report if you think it is your item.</p>
+    {% endif %}
+{% endif %}
+
+{% include "page_bottom.html" %}

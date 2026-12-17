@@ -1,0 +1,30 @@
+{% include "page_top.html" %}
+
+<!-- delete_page.html: menu option 7. Step 1 finds the report, step 2 asks Yes or No. -->
+<h2>Delete a Report</h2>
+
+{% if message != "" %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- Step 1: ask for the Report ID. -->
+<form method="GET" action="/delete" class="find-form">
+    <label>Enter Report ID <input type="text" name="report_id" inputmode="numeric" maxlength="10" required></label>
+    <button type="submit">Find Report</button>
+</form>
+
+{% if report %}
+    {% include "report_card.html" %}
+{% endif %}
+
+{% if show_confirm %}
+<!-- Step 2: two buttons with the same name "confirm". The clicked one sends its value. -->
+<form method="POST" action="/delete">
+    <input type="hidden" name="report_id" value="{{ report['id'] }}">
+    <p><b>Are you sure you want to delete this report?</b></p>
+    <button type="submit" name="confirm" value="yes" class="danger">Yes, delete</button>
+    <button type="submit" name="confirm" value="no" class="secondary">No, cancel</button>
+</form>
+{% endif %}
+
+{% include "page_bottom.html" %}
