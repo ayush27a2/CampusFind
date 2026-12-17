@@ -1,0 +1,11 @@
+# database file (has real reports and phone numbers)
+campusfind.db
+
+# python cache files
+__pycache__/
+*.pyc
+
+# secrets and virtual environments (not used now, but just in case)
+.env
+venv/
+.venv/
