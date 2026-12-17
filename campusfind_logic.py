@@ -245,6 +245,32 @@ def check_report_fields(name, category, description, location, collection_locati
 
 
 # ---------------------------------------------------------------
+# Home page numbers
+# ---------------------------------------------------------------
+
+def count_reports():
+    # counting reports for the numbers shown on the home page
+    open_lost = 0
+    waiting_found = 0
+    returned = 0
+
+    for report in get_all_reports():
+        if report["type"] == "Lost" and report["status"] == "Open":
+            open_lost = open_lost + 1
+        elif report["type"] == "Found" and report["status"] != "Returned":
+            waiting_found = waiting_found + 1
+        elif report["type"] == "Found" and report["status"] == "Returned":
+            returned = returned + 1
+
+    counts = {
+        "open_lost": open_lost,
+        "waiting_found": waiting_found,
+        "returned": returned
+    }
+    return counts
+
+
+# ---------------------------------------------------------------
 # Menu option 1: Report a Lost Item
 # ---------------------------------------------------------------
 

@@ -41,9 +41,9 @@ campusfind_logic.create_table()
 # ---------------------------------------------------------------
 
 def home_page():
-    # I show the menu and how many reports exist right now.
-    total = len(campusfind_logic.get_all_reports())
-    return render_template("home_menu.html", total=total)
+    # I show the welcome part, the live numbers and the menu.
+    counts = campusfind_logic.count_reports()
+    return render_template("home_menu.html", counts=counts)
 
 
 # ---------------------------------------------------------------
