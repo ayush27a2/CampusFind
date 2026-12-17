@@ -1,10 +1,47 @@
 {% include "page_top.html" %}
 
 <!-- home_menu.html: the home page. It replaces show_menu() in main.py. -->
-<h2>Main Menu</h2>
-<p class="count-badge">Reports saved right now: <b>{{ total }}</b></p>
 
-<!-- Each menu option is a card. The whole card is one link. -->
+<!-- welcome part: what this site is -->
+<div class="welcome-box">
+    <h2>Lost something on campus? Found something?</h2>
+    <p>CampusFind helps students and staff of our college report lost and found items,
+    search them, and get them back to their owners.</p>
+
+    <!-- the two main things people come here for -->
+    <div class="main-actions">
+        <a class="big-button lost-button" href="/lost">I lost something</a>
+        <a class="big-button found-button" href="/found">I found something</a>
+    </div>
+</div>
+
+<!-- live numbers from the database -->
+<div class="stats-row">
+    <div class="stat-box">
+        <span class="stat-number">{{ counts["open_lost"] }}</span>
+        <span class="stat-label">Lost items still open</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">{{ counts["waiting_found"] }}</span>
+        <span class="stat-label">Found items waiting for owners</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">{{ counts["returned"] }}</span>
+        <span class="stat-label">Items returned</span>
+    </div>
+</div>
+
+<!-- how to use the site in 4 steps -->
+<h3>How it works</h3>
+<ol class="steps-list">
+    <li><b>Report</b> what you lost or found, with a short description and where.</li>
+    <li><b>Note your Report ID</b>. It is shown after you save the report.</li>
+    <li><b>Search</b> the reports, or open <b>Similar Items</b> to see Found items that may be yours.</li>
+    <li><b>Contact</b> the person in the report, and <b>update the status</b> once the item is returned.</li>
+</ol>
+
+<!-- all options as cards. The whole card is one link. -->
+<h3>All options</h3>
 <div class="menu-grid">
     <a class="menu-card" href="/lost">
         <span class="card-number">1</span><span class="card-title">Report a Lost Item</span>
@@ -39,6 +76,5 @@
         <span class="card-text">Lost something? See Found items that may be yours.</span>
     </a>
 </div>
-
 
 {% include "page_bottom.html" %}
