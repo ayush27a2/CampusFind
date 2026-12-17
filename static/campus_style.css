@@ -7,7 +7,7 @@
      3. Top bar and menu bar
      4. Main white box and headings
      5. Links
-     6. Home page cards
+     6. Home page (welcome, buttons, numbers, steps, cards)
      7. Forms, boxes and buttons
      8. Messages, notes and the Report ID box
      9. Report card (one report)
@@ -139,17 +139,101 @@ a:hover {
 }
 
 
-/* ---------- 6. Home page cards ---------- */
+/* ---------- 6. Home page ---------- */
 
-/* A small rounded label that shows the number of reports */
-.count-badge {
-    display: inline-block;
-    background-color: var(--page-bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 4px 14px;
-    margin-bottom: 18px;
+/* welcome part at the top of the home page */
+.welcome-box {
+    background-color: #eef2f7;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
 }
+
+.welcome-box h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 8px;
+}
+
+.welcome-box p {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+/* the two big buttons side by side */
+.main-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.big-button,
+.big-button:visited {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 14px 26px;
+    border-radius: 8px;
+    color: white;
+}
+
+.lost-button,
+.lost-button:visited {
+    background-color: var(--navy);
+}
+
+.lost-button:hover {
+    background-color: var(--navy-light);
+    color: white;
+}
+
+.found-button,
+.found-button:visited {
+    background-color: #2e7d32;
+}
+
+.found-button:hover {
+    background-color: #24642a;
+    color: white;
+}
+
+/* the three live numbers in a row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.stat-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    background-color: #fbfaf7;
+}
+
+.stat-number {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* the "How it works" steps */
+.steps-list li {
+    margin-bottom: 8px;
+}
+
+/* ---- the 8 option cards ---- */
 
 /* display: grid makes a grid of cards.
    repeat(auto-fit, minmax(220px, 1fr)) means:
@@ -469,6 +553,35 @@ button.secondary:hover {
     .find-form {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    /* the two big home buttons go one under the other */
+    .big-button {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .welcome-box {
+        padding: 16px;
+    }
+
+    /* the three numbers stay in one row on a phone */
+    .stats-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 10px 6px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-label {
+        font-size: 12px;
     }
 
     /* Buttons become full width, easy to tap with a thumb */
